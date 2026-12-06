@@ -42,6 +42,7 @@ console.log(isEmpty([]));
 console.log(isEmpty(8));
 //4
 function explainComparisons() {
+  console.log("The function explaining comparisons between datatypes");
   console.log(0 == ""); // ?
   console.log(0 === ""); // ?
   console.log(null == undefined); // ?
