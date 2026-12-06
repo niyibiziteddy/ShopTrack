@@ -49,10 +49,10 @@ function explainComparisons() {
   console.log(null === undefined); // This result to false, because the datatypes are different
   console.log("5" * "2"); // This triggers type coercion because other operators except +, perform only on numbers which result to 10
   console.log("5" + 2); // This triggers concatenation because whenever there is + and a string , concatenation happens.
-  console.log(typeof null); // This is an object, because
-  console.log(NaN == NaN); // ?
-  console.log(1 < 2 < 3); // ?
-  console.log(3 > 2 > 1); // ?
+  console.log(typeof null); // This is an object, because it was a bug, which to solve it would cause a damage into many websites which relied on it before
+  console.log(NaN == NaN); // This is false, because NaN is never equal to anything including itself, hence false
+  console.log(1 < 2 < 3); // This is true, because js compares from left to right and when the type coercion happens, it still evaluates to true.
+  console.log(3 > 2 > 1); // This is false because when the type coercion happens it evaluates to false, it finds 1 > 1, which is false
 }
 explainComparisons();
 
