@@ -43,13 +43,13 @@ console.log(isEmpty(8));
 //4
 function explainComparisons() {
   console.log("The function explaining comparisons between datatypes");
-  console.log(0 == ""); // ?
-  console.log(0 === ""); // ?
-  console.log(null == undefined); // ?
-  console.log(null === undefined); // ?
-  console.log("5" * "2"); // ?
-  console.log("5" + 2); // ?
-  console.log(typeof null); // ?
+  console.log(0 == ""); // This results to true because when using == js automatically changes the string into a number by running ToNumber(), which results to 0
+  console.log(0 === ""); // This result to false because when using === it checks the datatype and finds that the datatypes are different hence false.
+  console.log(null == undefined); // This result to true, because js returns true when both sides are having null or undefined and it doesn't do type conversion
+  console.log(null === undefined); // This result to false, because the datatypes are different
+  console.log("5" * "2"); // This triggers type coercion because other operators except +, perform only on numbers which result to 10
+  console.log("5" + 2); // This triggers concatenation because whenever there is + and a string , concatenation happens.
+  console.log(typeof null); // This is an object, because
   console.log(NaN == NaN); // ?
   console.log(1 < 2 < 3); // ?
   console.log(3 > 2 > 1); // ?
