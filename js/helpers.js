@@ -216,10 +216,14 @@ console.log(make.increment());
 console.log(make.increment());
 console.log(make.decrement());
 console.log(make.getValue());
- var name="Keza";
- function  scopeDemo() {
-  var name="Mahoro";
-  console.log(name);
- }
- console.log(name);
- scopeDemo();
+
+var name = "Keza"; //This is the variable called name which has Keza
+function scopeDemo() {
+  //This is the declaration of the function
+  var name = "Mahoro"; //On this line, when you declare using var, a new variable called var is created in that scope and initialized
+  //when you forget to write var, it will use the global var that was created above
+  console.log(name); //this will print the name in the variable
+}
+scopeDemo(); // when you call this function as the first, when it runs it will either create a new variable
+//assigns the variable basing on how the declaration was written(if var was used or not)
+console.log(name); // This will refere to the global name variable.
