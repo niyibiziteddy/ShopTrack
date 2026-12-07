@@ -216,3 +216,10 @@ console.log(make.increment());
 console.log(make.increment());
 console.log(make.decrement());
 console.log(make.getValue());
+ var name="Keza";
+ function  scopeDemo() {
+  var name="Mahoro";
+  console.log(name);
+ }
+ console.log(name);
+ scopeDemo();
