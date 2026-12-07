@@ -48,8 +48,12 @@ function findFirstOutOfStock(list) {
 console.log(findFirstOutOfStock(products));
 
 function printNamesExcept(list, category) {
+
   for (let i = 0; i < list.length; i++) {
-    if (list[i].category === category) continue;
+    if (list[i].category === category) {
+      continue;
+    }
+
     console.log(list[i].name);
   }
 }
@@ -83,3 +87,35 @@ function orderTotal(order, list) {
 }
 
 console.log(orderTotal(orders, products));
+function countdownStock(n) {
+  let i = n;
+  while (i >= 0) {
+    if (i === 0) {
+      console.log("Sold out!")
+      continue;
+    }
+    console.log(i)
+    i--;
+  }
+
+}
+countdownStock(5);
+function askUntilValid(n) {
+  function prompt() {
+    console.log("Enter number betwen 1-10");
+
+  }
+  do {
+    prompt()
+  } while (n > 10 || n < 1)
+}
+askUntilValid();
+function multiplicationTable(n) {
+  let i = n;
+  for (let j = 1; j <= 12; j++) {
+    console.log(`${i} * ${j} = ${i * j}`);
+  }
+}
+
+multiplicationTable(10);
+
