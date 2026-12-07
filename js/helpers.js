@@ -115,4 +115,104 @@ function multiplicationTable(n) {
   }
 }
 
-multiplicationTable(10);
+function formatPrice(amount) {
+  const str = String(amount);
+  const arr = [];
+  let count = 0;
+  for (let i = str.length - 1; i >= 0; i--) {
+    count++;
+    if (count === 3 && i !== 0) {
+      arr.unshift(`,${str[i]}`); //,0
+      count = 0;
+      continue;
+    }
+    arr.unshift(str[i]);
+  }
+  console.log(`RWF ${arr.join("")}`);
+}
+formatPrice(150000);
+
+function formatDate(dateString) {
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+  const res = dateString.split("-").reverse();
+  res[1] = months[res[1] - 1];
+  return res.join(" ");
+}
+console.log(formatDate("2026-11-02"));
+
+function slugify(text) {
+  return text.toLowerCase().trim().split(" ").join("-");
+}
+console.log(slugify("27 inch Monitor"));
+
+function sumAll() {
+  console.log(arguments);
+  return Array.from(arguments).reduce((a, c) => a + c, 0);
+}
+console.log(sumAll(1, 2, 3, 4, 5));
+
+function repeat(fn, times) {
+  for (let i = 0; i < times; i++) {
+    fn(i);
+  }
+}
+repeat(function (i) {
+  console.log(i);
+}, 3);
+
+function applyToEach(list, fn) {
+  const newArr = [];
+  for (let i = 0; i < list.length; i++) {
+    newArr.push(fn(list[i]));
+  }
+  return newArr;
+}
+console.log(applyToEach([1, 2, 3], (el) => el + 2));
+
+function createIdGenerator(prefix) {
+  let counter = 5;
+  return function () {
+    counter++;
+    console.log(prefix + String(counter).padStart(3, "0"));
+  };
+  /**
+   * Why isn't being lost
+   * It is because the variable counter is being stored in heap memory, where is still being referenced to,
+    by the inner function, where each change made by the inner function, changes counter variable in it's memory,
+    until the inner function variable is null.
+   */
+}
+
+var nextOrderId = createIdGenerator("O");
+nextOrderId(); // "O006"
+nextOrderId(); // "O007"
+
+function makeCounter() {
+  console.log("Make counter");
+  let counter = 0;
+  return {
+    increment: () => ++counter,
+    decrement: () => --counter,
+    getValue: () => counter,
+  };
+}
+
+const make = makeCounter();
+console.log(make.increment());
+console.log(make.increment());
+console.log(make.increment());
+console.log(make.decrement());
+console.log(make.getValue());
