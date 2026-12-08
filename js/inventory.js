@@ -23,10 +23,53 @@ function getNames(list) {
 }
 console.log(getNames(products));
 function totalInventoryValue(list) {
-
     const sum = list.reduce((a, b) => {
         return a + (b.price * b.stock);
     }, 0)
     return sum;
 }
 console.log(totalInventoryValue(products));
+function allTags(list) {
+    const arrtag = list.map((tg) => tg.tags).flat().sort();
+    const uniquetag = [];
+    for (let i = 0; i < arrtag.length; i++) {
+        if (arrtag.indexOf(arrtag[i]) === i)
+            uniquetag.push(arrtag[i]);
+    }
+    return uniquetag;
+}
+console.log(allTags(products));
+function sortByPrice(list, direction) {
+    console.log("******")
+    const result = list.slice();
+    const newsortedarr = []
+    if (direction === "asc") newsortedarr.push(result.sort((a, b) => a.price - b.price));
+    else if (direction === "desc") newsortedarr.push(result.sort((a, b) => b.price - a.price));
+    return newsortedarr;
+
+}
+console.log(sortByPrice(products, "asc"))
+function hasCategory(list, category) {
+    const categorycheck = list.some(cat => cat.category === category);
+    return categorycheck;
+}
+console.log(hasCategory(products, "displays"));
+function allAffordable(list, maxPrice) {
+    const affordable = list.every(pr => pr.price <= maxPrice)
+    return affordable;
+
+}
+console.log(allAffordable(products, 45000));
+// function cheapest(list) {
+//     const min = Math.min(list.price);
+//     return min;
+
+// }
+// console.log(cheapest(products));
+// function mostExpensive(list) {
+//     const max = Math.max(list.price);
+//     return max;
+
+
+// }
+// console.log(mostExpensive(products));
