@@ -114,6 +114,7 @@ function multiplicationTable(n) {
     console.log(`${i} * ${j} = ${i * j}`);
   }
 }
+console.log(multiplicationTable(3))
 
 function formatPrice(amount) {
   const str = String(amount);
